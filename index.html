@@ -23,8 +23,8 @@
      ÚNICA LÍNEA QUE SE EDITA si algún día cambia la URL del álbum.
      Debe terminar en /exec, sin ?s=.
   ══════════════════════════════════════════════════════════════ */
-  var DESTINO = 'https://script.google.com/macros/s/AKfycbzrD9mpABh7gI1OBspakfQT-xkZXmqjHBV8Cwx5Pzg/exec';
-
+  var DESTINO = 'https://script.google.com/macros/s/AKfycbwY2XnB7yn4XN2VrS1u8egesTAvdnAHaqvSCF-ihTCgQimsLHUO_ka7zekROKFECQvT/exec';
+  
   var s = new URLSearchParams(location.search).get('s') || '';
   var url = DESTINO + (s ? '?s=' + encodeURIComponent(s) : '');
   location.replace(url);
