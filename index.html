@@ -1,1 +1,44 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Abriendo tu regalo…</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+  body{
+    background:#161C26;color:#8496A8;
+    font-family:system-ui,sans-serif;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;margin:0;text-align:center;padding:22px;
+  }
+  a{color:#DCA84C}
+</style>
+</head>
+<body>
+<p id="m">Abriendo tu regalo…</p>
+
+<script>
+  /* ══════════════════════════════════════════════════════════════
+     ÚNICA LÍNEA QUE SE EDITA si algún día cambia la URL del álbum.
+     Debe terminar en /exec, sin ?s=.
+  ══════════════════════════════════════════════════════════════ */
+  var DESTINO = 'https://script.google.com/macros/s/AKfycbzrD9mpABh7gI1OBspakfQT-xkZXmqjHBV8Cwx5Pzg/exec';
+
+  var s = new URLSearchParams(location.search).get('s') || '';
+  var url = DESTINO + (s ? '?s=' + encodeURIComponent(s) : '');
+  location.replace(url);
+
+  /* Si por algo la redirección automática no corre, dejamos un enlace. */
+  setTimeout(function(){
+    document.getElementById('m').innerHTML =
+      'Si no se abre solo, <a href="' + url.replace(/"/g, '&quot;') + '">toca aquí</a>.';
+  }, 1500);
+</script>
+
+<noscript>
+  <p>Activa JavaScript o escribe la dirección del álbum directamente.</p>
+</noscript>
+</body>
+</html>
